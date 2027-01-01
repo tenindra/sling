@@ -1,0 +1,5 @@
+# The GPU method's scripts, tested on an RTX 5090 with driver 615.71.09 and the
+# CUDA 13.1 toolkit, whose NVRTC library CuPy compiles the method's kernels with.
+numpy==2.5.5
+cupy-cuda13x==14.2.0
+cuda-pathfinder==1.9.1

@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Release",
+      "description": "Optimized binaries with hand-written SIMD paths, in build/; warnings are errors.",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_FLAGS": "-Werror"
+      }
+    },
+    {
+      "name": "portable",
+      "displayName": "Portable",
+      "description": "Release binaries without hand-written SIMD paths (-DSLING_NO_SIMD=1), retaining -march=native and -O3, in build-portable/; warnings are errors.",
+      "binaryDir": "${sourceDir}/build-portable",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_FLAGS": "-Werror -DSLING_NO_SIMD=1"
+      }
+    },
+    {
+      "name": "stats",
+      "displayName": "Stats",
+      "description": "Optimized instrumentation build with analysis counters and runtime assertions enabled, in build-stats/; never timed.",
+      "binaryDir": "${sourceDir}/build-stats",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Stats",
+        "CMAKE_CXX_FLAGS": "-Werror",
+        "CMAKE_CXX_FLAGS_STATS": "-O3 -g"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" },
+    { "name": "portable", "configurePreset": "portable" },
+    { "name": "stats", "configurePreset": "stats" }
+  ],
+  "testPresets": [
+    { "name": "release", "configurePreset": "release", "output": { "outputOnFailure": true } },
+    { "name": "portable", "configurePreset": "portable", "output": { "outputOnFailure": true } },
+    { "name": "stats", "configurePreset": "stats", "output": { "outputOnFailure": true } }
+  ]
+}

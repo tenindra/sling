@@ -1,0 +1,19 @@
+# Build output
+build*/
+
+# Generated outputs: the runner's raw runs, and the figures and tables drawn
+# from them
+results/
+figures/
+
+# Throwaway work, datasets, and third-party reference sources
+scratch/
+data/
+gpu_baseline/
+
+# Python
+.venv*/
+__pycache__/
+
+# OS clutter
+.DS_Store
