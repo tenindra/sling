@@ -72,10 +72,6 @@ Note: Warnings are errors. If a newer compiler stops on one, add
    scripts/prepare_data.sh
    ```
 
-4. Set `PIN_CORE` in `scripts/config.py` to the CPU core to run on, and
-   `EXPECTED_CPU` to your CPU's model, frequency governor and boost setting. The
-   scripts warn when the CPU's state differs from it.
-
 ## Datasets
 
 | Dataset | Cancer type | Genes | Tumour samples | Normal samples |
@@ -103,7 +99,9 @@ with the speed of the machine. The `pool` experiment varies both sizes.
 
 ## Running Experiments
 
-Use an idle machine, and resolve every warning printed before a run.
+Use an idle machine, and resolve every warning printed before a run, except those about 
+the CPU's model, governor or boost: they only mean that your machine differs from ours. 
+Timed runs are pinned to CPU core 2. To use another core, change PIN_CORE in scripts/config.py.
 
 1. Run every experiment except the comparison with the GPU method, and draw the
    figures and tables. This took about 50 minutes in our setup.
